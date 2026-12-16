@@ -139,6 +139,7 @@ CREATE TABLE IF NOT EXISTS ai_monthly_allocations (
     raw_savings_percent DECIMAL(8, 2) NULL,
     raw_invest_percent DECIMAL(8, 2) NULL,
     raw_percentages_valid TINYINT(1) NOT NULL DEFAULT 0,
+    allocation_reasoning VARCHAR(1000) NULL,
     review_status ENUM('not_applicable', 'pending', 'approved', 'flagged') NOT NULL DEFAULT 'not_applicable',
     review_note VARCHAR(500) NULL,
     reviewed_by BIGINT UNSIGNED NULL,

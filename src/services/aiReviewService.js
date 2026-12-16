@@ -5,6 +5,12 @@ function extractAiAllocationQuality(response) {
     const suggestion = parsed && typeof parsed === 'object'
         ? (parsed.allocation_suggestion || parsed)
         : {};
+    const rawReasoning = parsed && typeof parsed === 'object'
+        ? parsed.allocation_reasoning
+        : null;
+    const reasoning = typeof rawReasoning === 'string'
+        ? rawReasoning.trim().slice(0, 1000)
+        : '';
     const values = ['needs', 'savings', 'invest'].map((key) => {
         const value = suggestion[`${key}_percent`];
         return typeof value === 'number' && Number.isFinite(value)
@@ -19,6 +25,7 @@ function extractAiAllocationQuality(response) {
         rawNeedsPercent: storedValues[0],
         rawSavingsPercent: storedValues[1],
         rawInvestPercent: storedValues[2],
+        allocationReasoning: reasoning || null,
         rawPercentagesValid: values.every(
             (value) => value !== null &&
                 Number.isInteger(value) &&

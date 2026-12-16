@@ -51,8 +51,8 @@ async function persistMonthlyAllocation(
                 (user_id, allocation_year, allocation_month, needs_percent, savings_percent,
                  invest_percent, needs_amount, savings_amount, invest_amount, applied,
                  ai_source, raw_needs_percent, raw_savings_percent, raw_invest_percent,
-                 raw_percentages_valid, review_status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?)`,
+                 raw_percentages_valid, allocation_reasoning, review_status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 userId,
                 year,
@@ -68,6 +68,7 @@ async function persistMonthlyAllocation(
                 aiQuality.rawSavingsPercent,
                 aiQuality.rawInvestPercent,
                 Number(aiQuality.rawPercentagesValid),
+                aiQuality.allocationReasoning,
                 aiSource === 'ai' ? 'pending' : 'not_applicable'
             ]
         );

@@ -387,7 +387,7 @@ exports.listAiReviews = async (req, res) => {
             `SELECT id, allocation_year, allocation_month,
                     needs_percent, savings_percent, invest_percent,
                     raw_needs_percent, raw_savings_percent, raw_invest_percent,
-                    raw_percentages_valid,
+                    raw_percentages_valid, allocation_reasoning,
                     review_status, review_note, reviewed_at
              FROM ai_monthly_allocations
              ${whereClause}

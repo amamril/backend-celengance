@@ -59,6 +59,7 @@ Rules:
   "habit_analysis": "how the reported habit relates to recorded spending, or that there is not enough data",
   "goal_analysis": "analysis of the savings goals",
   "recommendations": ["recommendation 1", "recommendation 2", "recommendation 3"],
+  "allocation_reasoning": "Explain the high-level budgeting method and why the allocation balances essential expenses, savings goals, and investments. Do not include personal identifiers, transaction details, or currency amounts.",
   "allocation_suggestion": {
     "needs_percent": 50,
     "savings_percent": 30,
